@@ -1,6 +1,9 @@
 #include "dfa.h"
 
+#include <algorithm>
+#include <iomanip>
 #include <set>
+#include <string>
 
 namespace {
 
@@ -33,6 +36,14 @@ std::set<char> alphabetOf(const Nfa& nfa) {
     std::set<char> alphabet;
     for (const NfaState& state : nfa.states) {
         for (const auto& [c, targets] : state.moves) alphabet.insert(c);
+    }
+    return alphabet;
+}
+
+std::set<char> alphabetOf(const Dfa& dfa) {
+    std::set<char> alphabet;
+    for (const auto& moves : dfa.moves) {
+        for (const auto& [c, target] : moves) alphabet.insert(c);
     }
     return alphabet;
 }
@@ -80,9 +91,72 @@ Dfa toDfa(const Nfa& nfa) {
 }
 
 Dfa minimize(const Dfa& dfa) {
-    return dfa;  // TODO: Phase 5
+    std::set<char> alphabet = alphabetOf(dfa);
+    size_t stateCount = dfa.moves.size();
+
+    // Initial partition: one group per accepted token (plus one for non-accepting states),
+    // so states that accept different tokens are never merged.
+    std::vector<int> group = dfa.token;
+    size_t groupCount = std::set<int>(group.begin(), group.end()).size();
+
+    // Split groups until stable: two states stay together only if they are in the same
+    // group and every character leads them to the same group (-1 = dead state).
+    while (true) {
+        std::map<std::vector<int>, int> groupIds;
+        std::vector<int> nextGroup(stateCount);
+        for (size_t state = 0; state < stateCount; ++state) {
+            std::vector<int> signature = {group[state]};
+            for (char c : alphabet) {
+                auto it = dfa.moves[state].find(c);
+                signature.push_back(it == dfa.moves[state].end() ? -1 : group[it->second]);
+            }
+            nextGroup[state] = groupIds.emplace(signature, static_cast<int>(groupIds.size())).first->second;
+        }
+
+        bool stable = groupIds.size() == groupCount;
+        group = nextGroup;
+        groupCount = groupIds.size();
+        if (stable) break;
+    }
+
+    // Each group becomes one state of the minimal DFA.
+    Dfa minimal;
+    minimal.moves.resize(groupCount);
+    minimal.token.resize(groupCount);
+    minimal.start = group[dfa.start];
+    for (size_t state = 0; state < stateCount; ++state) {
+        minimal.token[group[state]] = dfa.token[state];
+        for (const auto& [c, target] : dfa.moves[state]) {
+            minimal.moves[group[state]][c] = group[target];
+        }
+    }
+    return minimal;
 }
 
-void printTransitionTable(const Dfa&, const std::vector<TokenRule>&, std::ostream&) {
-    // TODO: Phase 5
+void printTransitionTable(const Dfa& dfa, const std::vector<TokenRule>& rules, std::ostream& out) {
+    const int stateWidth = 7;
+    const int cellWidth = 4;
+    int tokenWidth = 8;
+    for (const TokenRule& rule : rules) {
+        tokenWidth = std::max(tokenWidth, static_cast<int>(rule.name.size()) + 2);
+    }
+
+    out << "Minimal DFA: " << dfa.moves.size() << " states, start state " << dfa.start << "\n";
+    out << "'-' means no transition (dead state)\n\n";
+
+    std::set<char> alphabet = alphabetOf(dfa);
+    out << std::left << std::setw(stateWidth) << "state" << std::setw(tokenWidth) << "accepts";
+    for (char c : alphabet) out << std::setw(cellWidth) << c;
+    out << '\n';
+
+    for (size_t state = 0; state < dfa.moves.size(); ++state) {
+        int token = dfa.token[state];
+        out << std::setw(stateWidth) << state
+            << std::setw(tokenWidth) << (token == NO_TOKEN ? "" : rules[token].name);
+        for (char c : alphabet) {
+            auto it = dfa.moves[state].find(c);
+            out << std::setw(cellWidth) << (it == dfa.moves[state].end() ? "-" : std::to_string(it->second));
+        }
+        out << '\n';
+    }
 }
