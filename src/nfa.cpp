@@ -63,7 +63,7 @@ private:
             addEpsilon(result.start, option.start);
             addEpsilon(option.end, result.end);
             if (!at(Kind::Or)) return result;
-            ++pos_;
+            pos_++;
             option = parseConcat();
         }
     }
@@ -82,7 +82,7 @@ private:
         Fragment result = parseAtom();
         while (at(Kind::Star) || at(Kind::Plus)) {
             bool canSkip = at(Kind::Star);
-            ++pos_;
+            pos_++;
 
             Fragment loop = newFragment();
             addEpsilon(loop.start, result.start);
@@ -96,30 +96,26 @@ private:
 
     Fragment parseAtom() {
         if (at(Kind::LParen)) {
-            ++pos_;
+            pos_++;
             Fragment inner = parseUnion();
             if (!at(Kind::RParen)) fail();
-            ++pos_;
+            pos_++;
             return inner;
-        }
-
-        if (at(Kind::Lambda)) {
-            ++pos_;
+        } else if (at(Kind::Lambda)) {
+            pos_++;
             Fragment fragment = newFragment();
             addEpsilon(fragment.start, fragment.end);
             return fragment;
-        }
-
-        if (at(Kind::Chars)) {
+        } else if (at(Kind::Chars)) {
             const Symbol& symbol = rule_.pattern[pos_++];
             Fragment fragment = newFragment();
-            for (int c = symbol.from; c <= symbol.to; ++c) {
+            for (int c = symbol.from; c <= symbol.to; c++) {
                 nfa_.states[fragment.start].moves[static_cast<char>(c)].push_back(fragment.end);
             }
             return fragment;
+        } else {
+            fail();
         }
-
-        fail();
     }
 };
 
@@ -130,7 +126,7 @@ Nfa buildNfa(const std::vector<TokenRule>& rules) {
     nfa.states.resize(1);  // state 0: the new common start state
     nfa.start = 0;
 
-    for (size_t i = 0; i < rules.size(); ++i) {
+    for (size_t i = 0; i < rules.size(); i++) {
         Fragment fragment = ThompsonBuilder(nfa, rules[i]).build();
         nfa.states[nfa.start].epsilon.push_back(fragment.start);
         nfa.states[fragment.end].token = static_cast<int>(i);

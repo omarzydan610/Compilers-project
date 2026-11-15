@@ -18,7 +18,7 @@ std::optional<Token> Lexer::nextToken() {
         int state = dfa_.start;
         int token = NO_TOKEN;
         size_t tokenEnd = pos_;
-        for (size_t i = pos_; i < input_.size(); ++i) {
+        for (size_t i = pos_; i < input_.size(); i++) {
             auto it = dfa_.moves[state].find(input_[i]);
             if (it == dfa_.moves[state].end()) break;
             state = it->second;
@@ -30,7 +30,7 @@ std::optional<Token> Lexer::nextToken() {
 
         if (token == NO_TOKEN) {  // error recovery: report the character, skip it, go on
             std::cerr << "error: line " << line_ << ": unexpected character '" << input_[pos_] << "'\n";
-            ++pos_;
+            pos_++;
             continue;
         }
 
@@ -47,8 +47,8 @@ const std::vector<std::string>& Lexer::symbolTable() const {
 
 void Lexer::skipWhitespace() {
     while (pos_ < input_.size() && std::isspace(static_cast<unsigned char>(input_[pos_]))) {
-        if (input_[pos_] == '\n') ++line_;
-        ++pos_;
+        if (input_[pos_] == '\n') line_++;
+        pos_++;
     }
 }
 

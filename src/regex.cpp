@@ -21,7 +21,7 @@ Symbol singleChar(char c) {
 
 // Reads one literal character at text[pos], honoring a backslash escape.
 char readLiteral(const std::string& text, size_t& pos) {
-    if (text[pos] == '\\' && pos + 1 < text.size()) ++pos;
+    if (text[pos] == '\\' && pos + 1 < text.size()) pos++;
     return text[pos++];
 }
 
@@ -47,7 +47,7 @@ Pattern tokenizeRegex(const std::string& text, const std::map<std::string, Patte
         char c = text[pos];
 
         if (isSpace(c)) {
-            ++pos;
+            pos++;
             continue;
         }
 
@@ -61,8 +61,8 @@ Pattern tokenizeRegex(const std::string& text, const std::map<std::string, Patte
             if (pattern.empty() || pattern.back().kind != Kind::Chars) {
                 throw std::runtime_error("range without a start character in: " + text);
             }
-            ++pos;
-            while (pos < text.size() && isSpace(text[pos])) ++pos;
+            pos++;
+            while (pos < text.size() && isSpace(text[pos])) pos++;
             if (pos == text.size()) {
                 throw std::runtime_error("range without an end character in: " + text);
             }
@@ -73,7 +73,7 @@ Pattern tokenizeRegex(const std::string& text, const std::map<std::string, Patte
         auto op = OPERATORS.find(c);
         if (op != OPERATORS.end()) {
             pattern.push_back({op->second});
-            ++pos;
+            pos++;
             continue;
         }
 

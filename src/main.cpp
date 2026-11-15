@@ -58,7 +58,7 @@ int main(int argc, char* argv[]) {
 
         std::ofstream symbolsFile(outDir / "symbol_table.txt");
         const std::vector<std::string>& symbols = lexer.symbolTable();
-        for (size_t i = 0; i < symbols.size(); ++i) {
+        for (size_t i = 0; i < symbols.size(); i++) {
             symbolsFile << i << ' ' << symbols[i] << '\n';
         }
     } catch (const std::exception& error) {

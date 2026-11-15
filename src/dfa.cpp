@@ -79,7 +79,7 @@ Dfa toDfa(const Nfa& nfa) {
     dfa.start = stateFor(epsilonClosure(nfa, {nfa.start}));
 
     // `sets` grows while we loop: every new DFA state is processed once.
-    for (size_t i = 0; i < sets.size(); ++i) {
+    for (size_t i = 0; i < sets.size(); i++) {
         for (char c : alphabet) {
             StateSet target = epsilonClosure(nfa, move(nfa, sets[i], c));
             if (target.empty()) continue;  // dead state
@@ -104,7 +104,7 @@ Dfa minimize(const Dfa& dfa) {
     while (true) {
         std::map<std::vector<int>, int> groupIds;
         std::vector<int> nextGroup(stateCount);
-        for (size_t state = 0; state < stateCount; ++state) {
+        for (size_t state = 0; state < stateCount; state++) {
             std::vector<int> signature = {group[state]};
             for (char c : alphabet) {
                 auto it = dfa.moves[state].find(c);
@@ -124,7 +124,7 @@ Dfa minimize(const Dfa& dfa) {
     minimal.moves.resize(groupCount);
     minimal.token.resize(groupCount);
     minimal.start = group[dfa.start];
-    for (size_t state = 0; state < stateCount; ++state) {
+    for (size_t state = 0; state < stateCount; state++) {
         minimal.token[group[state]] = dfa.token[state];
         for (const auto& [c, target] : dfa.moves[state]) {
             minimal.moves[group[state]][c] = group[target];
@@ -149,7 +149,7 @@ void printTransitionTable(const Dfa& dfa, const std::vector<TokenRule>& rules, s
     for (char c : alphabet) out << std::setw(cellWidth) << c;
     out << '\n';
 
-    for (size_t state = 0; state < dfa.moves.size(); ++state) {
+    for (size_t state = 0; state < dfa.moves.size(); state++) {
         int token = dfa.token[state];
         out << std::setw(stateWidth) << state
             << std::setw(tokenWidth) << (token == NO_TOKEN ? "" : rules[token].name);

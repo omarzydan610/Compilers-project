@@ -25,8 +25,8 @@ std::vector<std::string> splitWords(const std::string& text) {
 // Removes escape backslashes: "\(" becomes "(".
 std::string unescape(const std::string& word) {
     std::string result;
-    for (size_t i = 0; i < word.size(); ++i) {
-        if (word[i] == '\\' && i + 1 < word.size()) ++i;
+    for (size_t i = 0; i < word.size(); i++) {
+        if (word[i] == '\\' && i + 1 < word.size()) i++;
         result += word[i];
     }
     return result;
