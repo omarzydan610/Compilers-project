@@ -24,6 +24,9 @@ public:
     const std::vector<std::string>& symbolTable() const;
 
 private:
+    void skipWhitespace();
+    void addToSymbolTable(const std::string& name);
+
     Dfa dfa_;
     std::vector<std::string> tokenNames_;
     std::string input_;

@@ -5,9 +5,10 @@
 #include <vector>
 
 // One element of a tokenized regular expression.
-// Concatenation has no symbol: it is implied by two atoms standing next to each other.
+// The tokenizer never produces Concat: concatenation is implied by two atoms standing
+// next to each other, and the NFA builder inserts Concat symbols where needed.
 struct Symbol {
-    enum class Kind { Chars, Lambda, Or, Star, Plus, LParen, RParen };
+    enum class Kind { Chars, Lambda, Or, Concat, Star, Plus, LParen, RParen };
 
     Kind kind;
     char from = 0;  // Chars only: the range [from, to].
