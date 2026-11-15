@@ -2,11 +2,10 @@
 
 #include <stdexcept>
 
-// Thompson's construction, done with loops in three steps:
+// Thompson's construction:
 //   1. addConcatenation  make concatenation explicit    a b* | c    ->  a · b* | c
 //   2. toPostfix         put operators after operands   a · b* | c  ->  a b * · c |
-//   3. ThompsonBuilder   read the postfix symbols with a stack of NFA fragments,
-//                        calling one handler per symbol type
+//   3. ThompsonBuilder   read the postfix symbols with a stack of NFA fragments, calling one handler per symbol type
 
 namespace {
 
@@ -41,9 +40,8 @@ Pattern addConcatenation(const Pattern& pattern) {
     return result;
 }
 
-// ---------- Step 2: infix to postfix (shunting-yard) ----------
+// ---------- Step 2: infix to postfix ----------
 
-// How strongly a binary operator binds. "(" is the weakest, so nothing is popped past it.
 int precedence(Kind kind) {
     switch (kind) {
         case Kind::Concat: return 2;
@@ -65,7 +63,7 @@ Pattern toPostfix(const Pattern& infix) {
         switch (symbol.kind) {
             case Kind::Chars:
             case Kind::Lambda:
-            case Kind::Star:  // * and + already come right after their operand
+            case Kind::Star:
             case Kind::Plus:
                 output.push_back(symbol);
                 break;
@@ -130,7 +128,7 @@ public:
 
 private:
     Nfa& nfa_;
-    std::vector<Fragment> fragments_;  // stack of finished pieces
+    std::vector<Fragment> fragments_;  // finished pieces
 
     // a:  start --a--> end  (one edge per character for a range such as a-z)
     void handleChars(const Symbol& symbol) {
