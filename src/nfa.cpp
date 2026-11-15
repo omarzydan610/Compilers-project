@@ -136,7 +136,7 @@ private:
     void handleChars(const Symbol& symbol) {
         Fragment piece = newFragment();
         for (int c = symbol.from; c <= symbol.to; c++) {
-            nfa_.states[piece.start].moves[static_cast<char>(c)].push_back(piece.end);
+            addMove(piece.start, static_cast<char>(c), piece.end);
         }
         push(piece);
     }
@@ -153,7 +153,8 @@ private:
         Fragment second = pop();
         Fragment first = pop();
         addEpsilon(first.end, second.start);
-        push({first.start, second.end});
+        Fragment piece = {first.start, second.end};
+        push(piece);
     }
 
     // first | second:  a new start leads into both, and both lead to a new end
@@ -189,6 +190,10 @@ private:
         nfa_.states.resize(nfa_.states.size() + 2);
         int start = static_cast<int>(nfa_.states.size()) - 2;
         return {start, start + 1};
+    }
+
+    void addMove(int from, char c, int to) {
+        nfa_.states[from].moves[c].push_back(to);
     }
 
     void addEpsilon(int from, int to) {
