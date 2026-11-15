@@ -101,21 +101,25 @@ private:
             if (!at(Kind::RParen)) fail();
             pos_++;
             return inner;
-        } else if (at(Kind::Lambda)) {
+        }
+
+        if (at(Kind::Lambda)) {
             pos_++;
             Fragment fragment = newFragment();
             addEpsilon(fragment.start, fragment.end);
             return fragment;
-        } else if (at(Kind::Chars)) {
+        }
+
+        if (at(Kind::Chars)) {
             const Symbol& symbol = rule_.pattern[pos_++];
             Fragment fragment = newFragment();
             for (int c = symbol.from; c <= symbol.to; c++) {
                 nfa_.states[fragment.start].moves[static_cast<char>(c)].push_back(fragment.end);
             }
             return fragment;
-        } else {
-            fail();
         }
+
+        fail();
     }
 };
 
