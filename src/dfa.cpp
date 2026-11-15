@@ -94,13 +94,17 @@ Dfa minimize(const Dfa& dfa) {
     std::set<char> alphabet = alphabetOf(dfa);
     size_t stateCount = dfa.moves.size();
 
-    // Initial partition: one group per accepted token (plus one for non-accepting states),
+    const int DEAD = -1;  // stands for the dead state (a missing transition)
+
+    // Initial partition: one group per accepted token, plus group 0 for non-accepting states,
     // so states that accept different tokens are never merged.
-    std::vector<int> group = dfa.token;
+    // token + 1 keeps every group >= 0, so no real group can be mistaken for DEAD.
+    std::vector<int> group(stateCount);
+    for (size_t state = 0; state < stateCount; state++) group[state] = dfa.token[state] + 1;
     size_t groupCount = std::set<int>(group.begin(), group.end()).size();
 
     // Split groups until stable: two states stay together only if they are in the same
-    // group and every character leads them to the same group (-1 = dead state).
+    // group and every character leads them to the same group.
     while (true) {
         std::map<std::vector<int>, int> groupIds;
         std::vector<int> nextGroup(stateCount);
@@ -108,7 +112,7 @@ Dfa minimize(const Dfa& dfa) {
             std::vector<int> signature = {group[state]};
             for (char c : alphabet) {
                 auto it = dfa.moves[state].find(c);
-                signature.push_back(it == dfa.moves[state].end() ? -1 : group[it->second]);
+                signature.push_back(it == dfa.moves[state].end() ? DEAD : group[it->second]);
             }
             nextGroup[state] = groupIds.emplace(signature, static_cast<int>(groupIds.size())).first->second;
         }
