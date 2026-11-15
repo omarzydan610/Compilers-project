@@ -36,9 +36,7 @@ Check the installation:
 flex --version        # we used flex 2.6.4
 ```
 
-> **Screenshot 1:** the terminal showing `flex --version`.
-> Save it as `screenshots/1-version.png` and replace this note with
-> `![flex --version](screenshots/1-version.png)`.
+![flex --version](screenshots/1-version.png)
 
 ## 3. Structure of a Flex specification
 
@@ -98,9 +96,7 @@ Notes on the translation:
 
 The complete specification:
 
-> **Screenshot 2:** `lexer.l` open in the editor.
-> Save it as `screenshots/2-lexer-l.png` and replace this note with
-> `![lexer.l](screenshots/2-lexer-l.png)`.
+![lexer.l](screenshots/2-lexer-l.png)
 
 ## 5. Generating, compiling and running the lexer
 
@@ -111,10 +107,9 @@ flex lexer.l
 ```
 
 Flex reads the specification and writes `lex.yy.c`, a complete lexical analyzer in C
-(about 1,900 lines for our rules).
+(1,864 lines for our rules).
 
-> **Screenshot 3:** running `flex lexer.l` and the generated `lex.yy.c` in the file list.
-> Save it as `screenshots/3-flex.png` and replace this note with `![flex](screenshots/3-flex.png)`.
+![flex](screenshots/3-flex.png)
 
 ### Step 2: compile the generated C code
 
@@ -124,8 +119,7 @@ cc lex.yy.c -o flexlexer
 
 Because the specification uses `%option noyywrap`, no Flex library (`-lfl` / `-ll`) is needed.
 
-> **Screenshot 4:** compiling with `cc` (or `gcc`).
-> Save it as `screenshots/4-compile.png` and replace this note with `![compile](screenshots/4-compile.png)`.
+![compile](screenshots/4-compile.png)
 
 ### Step 3: run it on the test program
 
@@ -142,8 +136,7 @@ pass = pass + 1 ;
 }
 ```
 
-> **Screenshot 5:** the token output in the terminal.
-> Save it as `screenshots/5-run.png` and replace this note with `![run](screenshots/5-run.png)`.
+![run](screenshots/5-run.png)
 
 All three steps (plus a comparison with the expected output) are done by one script:
 
@@ -203,8 +196,7 @@ and `whilex`, numbers like `1.5E` and `12.` that need backing up, and invalid ch
 For **every** program both lexers produced the same tokens, the same error messages and the same
 symbol table.
 
-> **Screenshot 6 (optional):** both outputs side by side, or `diff` reporting no difference.
-> Save it as `screenshots/6-compare.png` and replace this note with `![compare](screenshots/6-compare.png)`.
+![compare](screenshots/6-compare.png)
 
 ## 7. Inside the generated lexer
 
@@ -247,14 +239,3 @@ With Flex, a lexical analyzer for the assignment's language takes a short specif
 commands (`flex`, `cc`, run). It uses the same theory as our own generator (regular expressions,
 finite automata, longest match and rule priority) and, on all the programs we tested, produced
 exactly the same output as our `lexgen`.
-
-## Screenshot checklist
-
-| # | What to capture                                 | File name                     |
-|---|-------------------------------------------------|-------------------------------|
-| 1 | `flex --version`                                | `screenshots/1-version.png`   |
-| 2 | `lexer.l` open in the editor                    | `screenshots/2-lexer-l.png`   |
-| 3 | `flex lexer.l` and the generated `lex.yy.c`     | `screenshots/3-flex.png`      |
-| 4 | compiling `lex.yy.c`                            | `screenshots/4-compile.png`   |
-| 5 | running the lexer on the test program           | `screenshots/5-run.png`       |
-| 6 | (optional) comparison with `lexgen`'s output    | `screenshots/6-compare.png`   |
