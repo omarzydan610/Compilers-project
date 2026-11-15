@@ -58,6 +58,15 @@ ctest --test-dir build --output-on-failure
   other tokens are printed with their rule name (`id`, `relop`, ...).
 - **Symbol table** holds each identifier once, in order of first appearance.
 
+## Bonus: Flex
+
+`bonus/` contains the same lexical rules written for Flex (`lexer.l`), a script that
+generates, compiles and runs that lexer (`run.sh`), and the bonus report (`report.md`).
+
+```sh
+cd bonus && ./run.sh
+```
+
 ## Source layout
 
 | File              | Responsibility                                       |
