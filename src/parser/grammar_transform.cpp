@@ -57,7 +57,7 @@ void removeImmediateLeftRecursion(Grammar& grammar, const std::string& a) {
     }
     if (others.empty()) return;  // every alternative starts with A: A derives no string, nothing to fix
     if (recursive.empty()) {
-        grammar.rules[a] = others;  // only drops A -> A
+        grammar.rules[a] = others;  // only drops A -> A, if present
         return;
     }
 
@@ -65,6 +65,7 @@ void removeImmediateLeftRecursion(Grammar& grammar, const std::string& a) {
     for (Alternative& alternative : others) alternative.push_back(tail);
     for (Alternative& alternative : recursive) alternative.push_back(tail);
     recursive.push_back({});  // \L
+
     grammar.rules[a] = others;
     addNonterminal(grammar, a, tail.name, recursive);
 }
