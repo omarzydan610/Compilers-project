@@ -46,3 +46,39 @@ add_test(NAME sample_program
         -DOUT_DIR=${CMAKE_BINARY_DIR}/test_output
         -P ${CMAKE_SOURCE_DIR}/tests/check_tokens.cmake
 )
+
+# Parses a valid program with the original grammar: checks the derivation and
+# the grammar produced by removing left recursion and left factoring.
+add_test(NAME parse_valid_program
+    COMMAND ${CMAKE_COMMAND}
+        -DPARSERGEN=$<TARGET_FILE:parsergen>
+        -DRULES=${CMAKE_SOURCE_DIR}/input/rules.txt
+        -DGRAMMAR=${CMAKE_SOURCE_DIR}/input/grammar.txt
+        -DPROGRAM=${CMAKE_SOURCE_DIR}/tests/valid_program.java
+        -DEXPECTED_DERIVATION=${CMAKE_SOURCE_DIR}/tests/expected_derivation_valid.txt
+        -DEXPECTED_GRAMMAR=${CMAKE_SOURCE_DIR}/tests/expected_grammar_ll1.txt
+        -DOUT_DIR=${CMAKE_BINARY_DIR}/test_parse_valid
+        -P ${CMAKE_SOURCE_DIR}/tests/check_parser.cmake
+)
+
+# Parses the phase 1 program, which has syntax errors: checks the error recovery.
+add_test(NAME parse_with_errors
+    COMMAND ${CMAKE_COMMAND}
+        -DPARSERGEN=$<TARGET_FILE:parsergen>
+        -DRULES=${CMAKE_SOURCE_DIR}/input/rules.txt
+        -DGRAMMAR=${CMAKE_SOURCE_DIR}/input/grammar_ll1.txt
+        -DPROGRAM=${CMAKE_SOURCE_DIR}/input/program.java
+        -DEXPECTED_DERIVATION=${CMAKE_SOURCE_DIR}/tests/expected_derivation_errors.txt
+        -DOUT_DIR=${CMAKE_BINARY_DIR}/test_parse_errors
+        -P ${CMAKE_SOURCE_DIR}/tests/check_parser.cmake
+)
+
+# A grammar that is not LL(1) (dangling else) must be rejected.
+add_test(NAME reject_not_ll1_grammar
+    COMMAND parsergen
+        ${CMAKE_SOURCE_DIR}/input/rules.txt
+        ${CMAKE_SOURCE_DIR}/tests/not_ll1_grammar.txt
+        ${CMAKE_SOURCE_DIR}/input/program.java
+        ${CMAKE_BINARY_DIR}/test_not_ll1
+)
+set_tests_properties(reject_not_ll1_grammar PROPERTIES PASS_REGULAR_EXPRESSION "is not LL\\(1\\)")
