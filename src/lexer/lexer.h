@@ -9,6 +9,7 @@
 struct Token {
     std::string type;    // token class, e.g. "id", "relop", "while"
     std::string lexeme;  // attribute value: the matched text
+    int line = 0;        // line where the token starts, for error messages
 };
 
 // Simulates the DFA on the input text, one token at a time.
