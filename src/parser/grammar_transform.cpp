@@ -55,8 +55,9 @@ void removeImmediateLeftRecursion(Grammar& grammar, const std::string& a) {
             recursive.emplace_back(alternative.begin() + 1, alternative.end());
         }
     }
+    if (others.empty()) return;  // every alternative starts with A: A derives no string, nothing to fix
     if (recursive.empty()) {
-        grammar.rules[a] = others;
+        grammar.rules[a] = others;  // only drops A -> A
         return;
     }
 
