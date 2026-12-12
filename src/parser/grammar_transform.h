@@ -2,10 +2,9 @@
 
 #include "grammar.h"
 
-// Bonus: rewrites a grammar so that it can be parsed predictively.
-
-// Removes direct and indirect left recursion (A -> A x ...).
+// Removes direct and indirect left recursion or throws for recursive cycles
+// that cannot derive a base string.
 Grammar eliminateLeftRecursion(const Grammar& grammar);
 
-// Pulls out prefixes shared by alternatives of the same nonterminal (A -> x y | x z).
+// Pulls out prefixes shared by alternatives of the same nonterminal.
 Grammar leftFactor(const Grammar& grammar);
