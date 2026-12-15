@@ -34,7 +34,7 @@ std::optional<Token> Lexer::nextToken() {
             continue;
         }
 
-        Token result{tokenNames_[token], input_.substr(pos_, tokenEnd - pos_)};
+        Token result{tokenNames_[token], input_.substr(pos_, tokenEnd - pos_), line_};
         pos_ = tokenEnd;
         if (result.type == "id") addToSymbolTable(result.lexeme);
         return result;

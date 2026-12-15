@@ -1,0 +1,51 @@
+METHOD_BODY
+STATEMENT_LIST
+STATEMENT STATEMENT_LIST_TAIL
+DECLARATION STATEMENT_LIST_TAIL
+PRIMITIVE_TYPE id ; STATEMENT_LIST_TAIL
+int id ; STATEMENT_LIST_TAIL
+error: line 1: missing ';', inserted
+error: line 1: unexpected ',', skipped
+int id ; STATEMENT STATEMENT_LIST_TAIL
+int id ; ASSIGNMENT STATEMENT_LIST_TAIL
+int id ; id assign EXPRESSION ; STATEMENT_LIST_TAIL
+error: line 1: missing 'assign', inserted
+error: line 1: unexpected ',', skipped
+int id ; id assign SIMPLE_EXPRESSION EXPRESSION_TAIL ; STATEMENT_LIST_TAIL
+int id ; id assign TERM SIMPLE_EXPRESSION_TAIL EXPRESSION_TAIL ; STATEMENT_LIST_TAIL
+int id ; id assign FACTOR TERM_TAIL SIMPLE_EXPRESSION_TAIL EXPRESSION_TAIL ; STATEMENT_LIST_TAIL
+int id ; id assign id TERM_TAIL SIMPLE_EXPRESSION_TAIL EXPRESSION_TAIL ; STATEMENT_LIST_TAIL
+error: line 1: unexpected ',', skipped
+error: line 1: unexpected 'mnt', skipped
+int id ; id assign id SIMPLE_EXPRESSION_TAIL EXPRESSION_TAIL ; STATEMENT_LIST_TAIL
+int id ; id assign id EXPRESSION_TAIL ; STATEMENT_LIST_TAIL
+int id ; id assign id ; STATEMENT_LIST_TAIL
+int id ; id assign id ; STATEMENT STATEMENT_LIST_TAIL
+int id ; id assign id ; WHILE STATEMENT_LIST_TAIL
+int id ; id assign id ; while ( EXPRESSION ) { STATEMENT } STATEMENT_LIST_TAIL
+int id ; id assign id ; while ( SIMPLE_EXPRESSION EXPRESSION_TAIL ) { STATEMENT } STATEMENT_LIST_TAIL
+int id ; id assign id ; while ( TERM SIMPLE_EXPRESSION_TAIL EXPRESSION_TAIL ) { STATEMENT } STATEMENT_LIST_TAIL
+int id ; id assign id ; while ( FACTOR TERM_TAIL SIMPLE_EXPRESSION_TAIL EXPRESSION_TAIL ) { STATEMENT } STATEMENT_LIST_TAIL
+int id ; id assign id ; while ( id TERM_TAIL SIMPLE_EXPRESSION_TAIL EXPRESSION_TAIL ) { STATEMENT } STATEMENT_LIST_TAIL
+int id ; id assign id ; while ( id SIMPLE_EXPRESSION_TAIL EXPRESSION_TAIL ) { STATEMENT } STATEMENT_LIST_TAIL
+int id ; id assign id ; while ( id EXPRESSION_TAIL ) { STATEMENT } STATEMENT_LIST_TAIL
+int id ; id assign id ; while ( id relop SIMPLE_EXPRESSION ) { STATEMENT } STATEMENT_LIST_TAIL
+int id ; id assign id ; while ( id relop TERM SIMPLE_EXPRESSION_TAIL ) { STATEMENT } STATEMENT_LIST_TAIL
+int id ; id assign id ; while ( id relop FACTOR TERM_TAIL SIMPLE_EXPRESSION_TAIL ) { STATEMENT } STATEMENT_LIST_TAIL
+int id ; id assign id ; while ( id relop num TERM_TAIL SIMPLE_EXPRESSION_TAIL ) { STATEMENT } STATEMENT_LIST_TAIL
+int id ; id assign id ; while ( id relop num SIMPLE_EXPRESSION_TAIL ) { STATEMENT } STATEMENT_LIST_TAIL
+int id ; id assign id ; while ( id relop num ) { STATEMENT } STATEMENT_LIST_TAIL
+int id ; id assign id ; while ( id relop num ) { ASSIGNMENT } STATEMENT_LIST_TAIL
+int id ; id assign id ; while ( id relop num ) { id assign EXPRESSION ; } STATEMENT_LIST_TAIL
+int id ; id assign id ; while ( id relop num ) { id assign SIMPLE_EXPRESSION EXPRESSION_TAIL ; } STATEMENT_LIST_TAIL
+int id ; id assign id ; while ( id relop num ) { id assign TERM SIMPLE_EXPRESSION_TAIL EXPRESSION_TAIL ; } STATEMENT_LIST_TAIL
+int id ; id assign id ; while ( id relop num ) { id assign FACTOR TERM_TAIL SIMPLE_EXPRESSION_TAIL EXPRESSION_TAIL ; } STATEMENT_LIST_TAIL
+int id ; id assign id ; while ( id relop num ) { id assign id TERM_TAIL SIMPLE_EXPRESSION_TAIL EXPRESSION_TAIL ; } STATEMENT_LIST_TAIL
+int id ; id assign id ; while ( id relop num ) { id assign id SIMPLE_EXPRESSION_TAIL EXPRESSION_TAIL ; } STATEMENT_LIST_TAIL
+int id ; id assign id ; while ( id relop num ) { id assign id addop TERM SIMPLE_EXPRESSION_TAIL EXPRESSION_TAIL ; } STATEMENT_LIST_TAIL
+int id ; id assign id ; while ( id relop num ) { id assign id addop FACTOR TERM_TAIL SIMPLE_EXPRESSION_TAIL EXPRESSION_TAIL ; } STATEMENT_LIST_TAIL
+int id ; id assign id ; while ( id relop num ) { id assign id addop num TERM_TAIL SIMPLE_EXPRESSION_TAIL EXPRESSION_TAIL ; } STATEMENT_LIST_TAIL
+int id ; id assign id ; while ( id relop num ) { id assign id addop num SIMPLE_EXPRESSION_TAIL EXPRESSION_TAIL ; } STATEMENT_LIST_TAIL
+int id ; id assign id ; while ( id relop num ) { id assign id addop num EXPRESSION_TAIL ; } STATEMENT_LIST_TAIL
+int id ; id assign id ; while ( id relop num ) { id assign id addop num ; } STATEMENT_LIST_TAIL
+int id ; id assign id ; while ( id relop num ) { id assign id addop num ; }

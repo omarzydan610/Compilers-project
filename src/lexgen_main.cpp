@@ -7,28 +7,14 @@
 #include <filesystem>
 #include <fstream>
 #include <iostream>
-#include <sstream>
-#include <stdexcept>
 
 #include "dfa.h"
+#include "file_io.h"
 #include "lexer.h"
 #include "nfa.h"
 #include "rule_parser.h"
 
 namespace fs = std::filesystem;
-
-static std::ifstream openFile(const fs::path& path) {
-    std::ifstream file(path);
-    if (!file) throw std::runtime_error("cannot open " + path.string());
-    return file;
-}
-
-static std::string readFile(const fs::path& path) {
-    std::ifstream file = openFile(path);
-    std::stringstream content;
-    content << file.rdbuf();
-    return content.str();
-}
 
 int main(int argc, char* argv[]) {
     if (argc != 4) {
